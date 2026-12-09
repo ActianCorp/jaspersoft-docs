@@ -28,5 +28,6 @@ nav:
         - ai-assistant.md
         - styles.md
         - fonts-and-pdf.md
+        - font-extensions.md
         - custom-visualization-components.md
         - troubleshooting.md

@@ -1847,6 +1847,7 @@ nav = [
       { "Designing reports with AI" = "jaspersoft-desktop/ai-assistant.md" },
       { "Working with style templates" = "jaspersoft-desktop/styles.md" },
       { "Fonts and PDF" = "jaspersoft-desktop/fonts-and-pdf.md" },
+      { "Using your own fonts" = "jaspersoft-desktop/font-extensions.md" },
       { "Custom visualization components" = "jaspersoft-desktop/custom-visualization-components.md" },
       { "When something goes wrong" = "jaspersoft-desktop/troubleshooting.md" },
     ] },

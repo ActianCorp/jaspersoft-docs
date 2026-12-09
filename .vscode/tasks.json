@@ -1,0 +1,70 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build Zensical documentation",
+			"type": "shell",
+			"command": "zensical",
+			"args": [
+				"build"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Validate Zensical docs",
+			"type": "shell",
+			"command": "python3 tools/flare2md/check_site.py; python3 tools/flare2md/check_lists.py",
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Final Zensical build",
+			"type": "shell",
+			"command": "zensical build",
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Commit and push publishing fix",
+			"type": "shell",
+			"command": "git add docs/jasperreports-server/source-build-guide/introduction.md; git diff --cached --check; git diff --cached --stat; git commit -m \"Fix broken source build guide links\"; git push origin main",
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Stage publishing fix",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"add",
+				"docs/jasperreports-server/source-build-guide/introduction.md"
+			],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Commit publishing fix",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"commit",
+				"-m",
+				"Fix broken source build guide links"
+			],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Push publishing fix",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"push",
+				"origin",
+				"main"
+			],
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

@@ -31,8 +31,8 @@ The following tables present some typical settings of JVM options that affect Ja
 
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 40%" />
+<col style="width: 60%" />
 </colgroup>
 <thead>
 <tr>
@@ -47,27 +47,7 @@ The following tables present some typical settings of JVM options that affect Ja
 </tr>
 <tr>
 <td>Java 17/ Java 21</td>
-<td><p>set <code>JAVA_OPTS=%JAVA_OPTS%</p>
-<p>--add-opens java.base/java.io=ALL-UNNAMED</p>
-<p>--add-opens java.base/java.lang.ref=ALL-UNNAMED</p>
-<p>--add-opens java.base/java.lang=ALL-UNNAMED</p>
-<p>--add-opens java.base/java.nio.channels.spi=ALL-UNNAMED</p>
-<p>--add-opens java.base/java.nio.channels=ALL-UNNAMED</p>
-<p>--add-opens java.base/java.nio=ALL-UNNAMED</p>
-<p>--add-opens java.base/java.security=ALL-UNNAMED</p>
-<p>--add-opens java.base/java.text=ALL-UNNAMED</p>
-<p>--add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED</p>
-<p>--add-opens java.base/java.util.concurrent.locks=ALL-UNNAMED</p>
-<p>--add-opens java.base/java.util.concurrent=ALL-UNNAMED</p>
-<p>--add-opens java.base/java.util.regex=ALL-UNNAMED</p>
-<p>--add-opens java.base/java.util=ALL-UNNAMED</p>
-<p>--add-opens java.base/javax.security.auth.login=ALL-UNNAMED</p>
-<p>--add-opens java.base/javax.security.auth=ALL-UNNAMED</p>
-<p>--add-opens java.base/jdk.internal.access.foreign=ALL-UNNAMED</p>
-<p>--add-opens java.base/sun.net.util=ALL-UNNAMED</p>
-<p>--add-opens java.base/sun.nio.ch=ALL-UNNAMED</p>
-<p>--add-opens java.rmi/sun.rmi.transport=ALL-UNNAMED</p>
-<p>--add-opens java.base/sun.util.calendar=ALL-UNNAMED</code></td>
+<td><p>set <code>JAVA_OPTS=%JAVA_OPTS%</p><p>--add-opens java.base/java.io=ALL-UNNAMED</p><p>--add-opens java.base/java.lang.ref=ALL-UNNAMED</p><p>--add-opens java.base/java.lang=ALL-UNNAMED</p><p>--add-opens java.base/java.nio.channels.spi=ALL-UNNAMED</p><p>--add-opens java.base/java.nio.channels=ALL-UNNAMED</p><p>--add-opens java.base/java.nio=ALL-UNNAMED</p><p>--add-opens java.base/java.security=ALL-UNNAMED</p><p>--add-opens java.base/java.text=ALL-UNNAMED</p><p>--add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED</p><p>--add-opens java.base/java.util.concurrent.locks=ALL-UNNAMED</p><p>--add-opens java.base/java.util.concurrent=ALL-UNNAMED</p><p>--add-opens java.base/java.util.regex=ALL-UNNAMED</p><p>--add-opens java.base/java.util=ALL-UNNAMED</p><p>--add-opens java.base/javax.security.auth.login=ALL-UNNAMED</p><p>--add-opens java.base/javax.security.auth=ALL-UNNAMED</p><p>--add-opens java.base/jdk.internal.access.foreign=ALL-UNNAMED</p><p>--add-opens java.base/sun.net.util=ALL-UNNAMED</p><p>--add-opens java.base/sun.nio.ch=ALL-UNNAMED</p><p>--add-opens java.rmi/sun.rmi.transport=ALL-UNNAMED</p><p>--add-opens java.base/sun.util.calendar=ALL-UNNAMED</code></td>
 </tr>
 <tr>
 <td><p>For Oracle (optional)</p></td>
@@ -100,27 +80,7 @@ The following tables present some typical settings of JVM options that affect Ja
 </tr>
 <tr>
 <td>Java 17/ Java 21</td>
-<td><p>export <code>JAVA_OPTS="$JAVA_OPTS</p>
- <p>--add-opens java.base/java.io=ALL-UNNAMED</p>
- <p>--add-opens java.base/java.lang.ref=ALL-UNNAMED</p>
- <p>--add-opens java.base/java.lang=ALL-UNNAMED</p>
- <p>--add-opens java.base/java.nio.channels.spi=ALL-UNNAMED</p>
- <p>--add-opens java.base/java.nio.channels=ALL-UNNAMED</p>
- <p>--add-opens java.base/java.nio=ALL-UNNAMED</p>
- <p>--add-opens java.base/java.security=ALL-UNNAMED</p>
- <p>--add-opens java.base/java.text=ALL-UNNAMED</p>
- <p>--add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED</p>
- <p>--add-opens java.base/java.util.concurrent.locks=ALL-UNNAMED</p>
- <p>--add-opens java.base/java.util.concurrent=ALL-UNNAMED</p>
- <p>--add-opens java.base/java.util.regex=ALL-UNNAMED</p>
- <p>--add-opens java.base/java.util=ALL-UNNAMED</p>
- <p>--add-opens java.base/javax.security.auth.login=ALL-UNNAMED</p>
- <p>--add-opens java.base/javax.security.auth=ALL-UNNAMED</p>
- <p>--add-opens java.base/jdk.internal.access.foreign=ALL-UNNAMED</p>
- <p>--add-opens java.base/sun.net.util=ALL-UNNAMED</p>
- <p>--add-opens java.base/sun.nio.ch=ALL-UNNAMED</p>
- <p>--add-opens java.rmi/sun.rmi.transport=ALL-UNNAMED</p>
- --add-opens java.base/sun.util.calendar=ALL-UNNAMED</code></td>
+<td><p>export <code>JAVA_OPTS="$JAVA_OPTS</p><p>--add-opens java.base/java.io=ALL-UNNAMED</p><p>--add-opens java.base/java.lang.ref=ALL-UNNAMED</p><p>--add-opens java.base/java.lang=ALL-UNNAMED</p><p>--add-opens java.base/java.nio.channels.spi=ALL-UNNAMED</p><p>--add-opens java.base/java.nio.channels=ALL-UNNAMED</p><p>--add-opens java.base/java.nio=ALL-UNNAMED</p><p>--add-opens java.base/java.security=ALL-UNNAMED</p><p>--add-opens java.base/java.text=ALL-UNNAMED</p><p>--add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED</p><p>--add-opens java.base/java.util.concurrent.locks=ALL-UNNAMED</p><p>--add-opens java.base/java.util.concurrent=ALL-UNNAMED</p><p>--add-opens java.base/java.util.regex=ALL-UNNAMED</p><p>--add-opens java.base/java.util=ALL-UNNAMED</p><p>--add-opens java.base/javax.security.auth.login=ALL-UNNAMED</p><p>--add-opens java.base/javax.security.auth=ALL-UNNAMED</p><p>--add-opens java.base/jdk.internal.access.foreign=ALL-UNNAMED</p><p>--add-opens java.base/sun.net.util=ALL-UNNAMED</p><p>--add-opens java.base/sun.nio.ch=ALL-UNNAMED</p><p>--add-opens java.rmi/sun.rmi.transport=ALL-UNNAMED</p><p>--add-opens java.base/sun.util.calendar=ALL-UNNAMED</p></code></td>
 </tr>
 <tr>
 <td><p>For Oracle (optional)</p></td>

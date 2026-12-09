@@ -122,14 +122,14 @@ The following table lists the target configurations that can be built from the s
 <td><p><code>js-jrs</code><code>_10.1.0</code></p>
 _src.zip</td>
 <td><p>JasperReports Server source code</p></td>
-<td><p><a href="building_jasperreports_server_source.md">Building JasperReports Server Source Code</a></p></td>
+<td><p>Building JasperReports Server Source Code</p></td>
 </tr>
 <tr>
 <td>js-jrs_
 <p><code>js-jrs</code><code>_10.1.0</code></p>
 _repo.zip</td>
 <td>JasperReports Server repository files</td>
-<td><a href="building_jasperreports_server_source.md">Building JasperReports Server Source Code</a></td>
+<td>Building JasperReports Server Source Code</td>
 </tr>
 </tbody>
 </table> -->

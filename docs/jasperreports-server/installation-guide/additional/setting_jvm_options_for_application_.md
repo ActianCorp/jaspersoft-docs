@@ -47,7 +47,27 @@ The following tables present some typical settings of JVM options that affect Ja
 </tr>
 <tr>
 <td>Java 17/ Java 21</td>
-<td>set <code>JAVA_OPTS=%JAVA_OPTS% --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.lang.ref=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.nio.channels.spi=ALL-UNNAMED --add-opens java.base/java.nio.channels=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.security=ALL-UNNAMED --add-opens java.base/java.text=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens java.base/java.util.concurrent.locks=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.util.regex=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/javax.security.auth.login=ALL-UNNAMED --add-opens java.base/javax.security.auth=ALL-UNNAMED --add-opens java.base/jdk.internal.access.foreign=ALL-UNNAMED --add-opens java.base/sun.net.util=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.rmi/sun.rmi.transport=ALL-UNNAMED --add-opens java.base/sun.util.calendar=ALL-UNNAMED</code></td>
+<td><p>set <code>JAVA_OPTS=%JAVA_OPTS%</p>
+<p>--add-opens java.base/java.io=ALL-UNNAMED</p>
+<p>--add-opens java.base/java.lang.ref=ALL-UNNAMED</p>
+<p>--add-opens java.base/java.lang=ALL-UNNAMED</p>
+<p>--add-opens java.base/java.nio.channels.spi=ALL-UNNAMED</p>
+<p>--add-opens java.base/java.nio.channels=ALL-UNNAMED</p>
+<p>--add-opens java.base/java.nio=ALL-UNNAMED</p>
+<p>--add-opens java.base/java.security=ALL-UNNAMED</p>
+<p>--add-opens java.base/java.text=ALL-UNNAMED</p>
+<p>--add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED</p>
+<p>--add-opens java.base/java.util.concurrent.locks=ALL-UNNAMED</p>
+<p>--add-opens java.base/java.util.concurrent=ALL-UNNAMED</p>
+<p>--add-opens java.base/java.util.regex=ALL-UNNAMED</p>
+<p>--add-opens java.base/java.util=ALL-UNNAMED</p>
+<p>--add-opens java.base/javax.security.auth.login=ALL-UNNAMED</p>
+<p>--add-opens java.base/javax.security.auth=ALL-UNNAMED</p>
+<p>--add-opens java.base/jdk.internal.access.foreign=ALL-UNNAMED</p>
+<p>--add-opens java.base/sun.net.util=ALL-UNNAMED</p>
+<p>--add-opens java.base/sun.nio.ch=ALL-UNNAMED</p>
+<p>--add-opens java.rmi/sun.rmi.transport=ALL-UNNAMED</p>
+<p>--add-opens java.base/sun.util.calendar=ALL-UNNAMED</code></td>
 </tr>
 <tr>
 <td><p>For Oracle (optional)</p></td>
@@ -80,7 +100,27 @@ The following tables present some typical settings of JVM options that affect Ja
 </tr>
 <tr>
 <td>Java 17/ Java 21</td>
-<td>export <code>JAVA_OPTS="$JAVA_OPTS --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.lang.ref=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.nio.channels.spi=ALL-UNNAMED --add-opens java.base/java.nio.channels=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.security=ALL-UNNAMED --add-opens java.base/java.text=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens java.base/java.util.concurrent.locks=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.util.regex=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/javax.security.auth.login=ALL-UNNAMED --add-opens java.base/javax.security.auth=ALL-UNNAMED --add-opens java.base/jdk.internal.access.foreign=ALL-UNNAMED --add-opens java.base/sun.net.util=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.rmi/sun.rmi.transport=ALL-UNNAMED --add-opens java.base/sun.util.calendar=ALL-UNNAMED</code></td>
+<td><p>export <code>JAVA_OPTS="$JAVA_OPTS</p>
+ <p>--add-opens java.base/java.io=ALL-UNNAMED</p>
+ <p>--add-opens java.base/java.lang.ref=ALL-UNNAMED</p>
+ <p>--add-opens java.base/java.lang=ALL-UNNAMED</p>
+ <p>--add-opens java.base/java.nio.channels.spi=ALL-UNNAMED</p>
+ <p>--add-opens java.base/java.nio.channels=ALL-UNNAMED</p>
+ <p>--add-opens java.base/java.nio=ALL-UNNAMED</p>
+ <p>--add-opens java.base/java.security=ALL-UNNAMED</p>
+ <p>--add-opens java.base/java.text=ALL-UNNAMED</p>
+ <p>--add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED</p>
+ <p>--add-opens java.base/java.util.concurrent.locks=ALL-UNNAMED</p>
+ <p>--add-opens java.base/java.util.concurrent=ALL-UNNAMED</p>
+ <p>--add-opens java.base/java.util.regex=ALL-UNNAMED</p>
+ <p>--add-opens java.base/java.util=ALL-UNNAMED</p>
+ <p>--add-opens java.base/javax.security.auth.login=ALL-UNNAMED</p>
+ <p>--add-opens java.base/javax.security.auth=ALL-UNNAMED</p>
+ <p>--add-opens java.base/jdk.internal.access.foreign=ALL-UNNAMED</p>
+ <p>--add-opens java.base/sun.net.util=ALL-UNNAMED</p>
+ <p>--add-opens java.base/sun.nio.ch=ALL-UNNAMED</p>
+ <p>--add-opens java.rmi/sun.rmi.transport=ALL-UNNAMED</p>
+ --add-opens java.base/sun.util.calendar=ALL-UNNAMED</code></td>
 </tr>
 <tr>
 <td><p>For Oracle (optional)</p></td>
@@ -161,15 +201,14 @@ If you installed JasperReports Server to use Tomcat running as a Windows service
 
 1.  Launch the Tomcat configuration application. If you installed the bundled Tomcat, you can do this by going to the `<js-install>/apache-tomcat/bin` directory and double-clicking the `jasperreportsTomcat.exe` file. (If you have multiple instances of JasperReports Server installed, the file name will be of the form ` jasperreportsTomcatnum<number>.exe`, for example, ` jasperreportsTomcatnum2.exe`.) If you installed Tomcat using an existing Windows service, look for an `.exe` file in the same location, with the same name as your Tomcat service, or select the service from the Windows Start menu:
 
-    ****Start &gt; Programs &gt; Apache Tomcat &gt; Configure Tomcat (Run as administrator)****
+    *Start &gt; Programs &gt; Apache Tomcat &gt; Configure Tomcat (Run as administrator)*
 
 2.  In the Apache Tomcat Properties dialog, click the **Java** tab.
 
-3.  In the `Java Options` field, add your `JAVA_OPTS` values according to the tables above.
-
-    Enter only the options preceded by `-X` or `-D`, not `set JAVA_OPTS=%JAVA_OPTS%`.
+3.  In the `Java Options` field, add your `JAVA_OPTS` values according to the [Tomcat and JBoss JVM Options](#tomcat-and-jboss-jvm-options) table above. 
 
     Enter only one Java option setting per line.
+    
 
 4.  For instance, add options as follows:
 
@@ -177,6 +216,9 @@ If you installed JasperReports Server to use Tomcat running as a Windows service
     -Xms2048m
     -Xmx4096m
     -Xss2m
+    -XX:+UseG1GC
+    --add-opens=java.base/java.io=ALL-UNNAMED
+    --add-opens=java.base/java.lang=ALL-UNNAMED
     ```
 
 5.  Click **Apply**, then click **OK**.

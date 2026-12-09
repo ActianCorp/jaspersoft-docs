@@ -41,7 +41,10 @@ not have it shows another, and a server without it refuses the report, with an e
 
 ## Making a font extension
 
-A font extension is two small files and the fonts, in a `.zip`:
+The quickest way is the font extension editor: give it the font files, save, and the reports of
+the workspace use the font. [Using your own fonts](font-extensions.md) walks through it.
+
+What it makes is what you can also write by hand: two small files and the fonts, in a `.zip`:
 
 ```
 jasperreports_extension.properties

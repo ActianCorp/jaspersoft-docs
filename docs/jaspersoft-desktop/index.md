@@ -16,7 +16,7 @@ The application needs no JasperReports Server: the designer, the preview and the
 own, on your data or on the sample database it ships. It connects to a server when the reports you
 work on live there.
 
-Applies to Jaspersoft Desktop **10.1.1**.
+Applies to Jaspersoft Desktop **10.1.2**.
 
 ![The workbench: the explorer beside the report in the designer](images/ws-workbench.png)
 
@@ -49,5 +49,6 @@ Applies to Jaspersoft Desktop **10.1.1**.
 - [Designing reports with AI](ai-assistant.md)
 - [Working with style templates](styles.md)
 - [Fonts and PDF](fonts-and-pdf.md)
+- [Using your own fonts](font-extensions.md)
 - [Custom visualization components](custom-visualization-components.md)
 - [When something goes wrong](troubleshooting.md)

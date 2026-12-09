@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="Sales Report" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="7c1e4a2b-5d3f-4b8a-9e60-2f1d8c4b6a01">
+	<property name="net.sf.jasperreports.data.adapter" value="data/Sales.jrdax"/>
+	<field name="country" class="java.lang.String"/>
+	<field name="customer" class="java.lang.String"/>
+	<field name="amount" class="java.math.BigDecimal"/>
+	<variable name="Total" class="java.math.BigDecimal" calculation="Sum">
+		<expression><![CDATA[$F{amount}]]></expression>
+	</variable>
+	<title height="70">
+		<element kind="staticText" uuid="7c1e4a2b-5d3f-4b8a-9e60-2f1d8c4b6a11" x="0" y="0" width="555" height="44" fontName="DejaVu Sans" fontSize="28.0" bold="true">
+			<text><![CDATA[Brightwater Trading]]></text>
+		</element>
+		<element kind="staticText" uuid="7c1e4a2b-5d3f-4b8a-9e60-2f1d8c4b6a12" x="0" y="44" width="555" height="20" fontName="DejaVu Sans" fontSize="11.0" italic="true" forecolor="#6B6B6B">
+			<text><![CDATA[Sales by customer]]></text>
+		</element>
+	</title>
+	<columnHeader height="24">
+		<element kind="staticText" uuid="7c1e4a2b-5d3f-4b8a-9e60-2f1d8c4b6a21" x="0" y="0" width="185" height="24" fontName="DejaVu Sans" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Country]]></text>
+		</element>
+		<element kind="staticText" uuid="7c1e4a2b-5d3f-4b8a-9e60-2f1d8c4b6a22" x="185" y="0" width="225" height="24" fontName="DejaVu Sans" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Customer]]></text>
+		</element>
+		<element kind="staticText" uuid="7c1e4a2b-5d3f-4b8a-9e60-2f1d8c4b6a23" x="410" y="0" width="145" height="24" fontName="DejaVu Sans" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[Amount]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="22">
+			<element kind="textField" uuid="7c1e4a2b-5d3f-4b8a-9e60-2f1d8c4b6a31" x="0" y="0" width="185" height="22" fontName="DejaVu Sans" vTextAlign="Middle">
+				<expression><![CDATA[$F{country}]]></expression>
+			</element>
+			<element kind="textField" uuid="7c1e4a2b-5d3f-4b8a-9e60-2f1d8c4b6a32" x="185" y="0" width="225" height="22" fontName="DejaVu Sans" vTextAlign="Middle">
+				<expression><![CDATA[$F{customer}]]></expression>
+			</element>
+			<element kind="textField" uuid="7c1e4a2b-5d3f-4b8a-9e60-2f1d8c4b6a33" x="410" y="0" width="145" height="22" fontName="DejaVu Sans" hTextAlign="Right" vTextAlign="Middle" pattern="#,##0.00">
+				<expression><![CDATA[$F{amount}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<summary height="30">
+		<element kind="staticText" uuid="7c1e4a2b-5d3f-4b8a-9e60-2f1d8c4b6a41" x="0" y="0" width="410" height="30" fontName="DejaVu Sans" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Total]]></text>
+		</element>
+		<element kind="textField" uuid="7c1e4a2b-5d3f-4b8a-9e60-2f1d8c4b6a42" x="410" y="0" width="145" height="30" fontName="DejaVu Sans" bold="true" hTextAlign="Right" vTextAlign="Middle" pattern="#,##0.00">
+			<expression><![CDATA[$V{Total}]]></expression>
+		</element>
+	</summary>
+</jasperReport>

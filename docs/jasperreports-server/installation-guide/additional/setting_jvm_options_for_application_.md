@@ -31,8 +31,8 @@ The following tables present some typical settings of JVM options that affect Ja
 
 <table>
 <colgroup>
-<col style="width: 40%" />
-<col style="width: 60%" />
+<col style="width: 30%" />
+<col style="width: 70%" />
 </colgroup>
 <thead>
 <tr>
@@ -64,8 +64,8 @@ The following tables present some typical settings of JVM options that affect Ja
 
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 30%" />
+<col style="width: 70%" />
 </colgroup>
 <thead>
 <tr>
@@ -97,8 +97,8 @@ You can set JVM options multiple ways. Sections [Changing JVM Options for Tomcat
 
 <table>
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 30%" />
+<col style="width: 70%" />
 </colgroup>
 <thead>
 <tr>
@@ -167,6 +167,9 @@ If you installed JasperReports Server to use Tomcat running as a Windows service
 
 3.  In the `Java Options` field, add your `JAVA_OPTS` values according to the [Tomcat and JBoss JVM Options](#tomcat-and-jboss-jvm-options) table above. 
 
+    !!! note
+        
+        Remove the set prefix from the entry. For example, change `set JAVA_OPTS=%JAVA_OPTS%` to `JAVA_OPTS=%JAVA_OPTS%`.
     Enter only one Java option setting per line.
     
 

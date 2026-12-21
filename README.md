@@ -1,9 +1,9 @@
 # Jaspersoft 10.0.0 documentation
 
-Branch `10.0` of the Jaspersoft documentation portal. Published with the other
+Branch `release/10.0` of the Jaspersoft documentation portal. Published with the other
 versions at **https://actiancorp.github.io/jaspersoft-docs/10.0/** by
 `.github/workflows/deploy.yml` (latest, 10.1.0, is on branch `main`; 9.0.0 on
-`9.0`). A push to any of the three republishes the whole site, and the workflow
+`release/9.0`). A push to any of the three republishes the whole site, and the workflow
 file must be identical on all three.
 
 Look and feel — theme overrides, Actian logo, analytics, feedback widget,

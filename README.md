@@ -4,10 +4,21 @@ The Jaspersoft product documentation portal: **28 guides, 1,554 pages**, coverin
 JasperReports Server, Jaspersoft OLAP, Jaspersoft Studio, JasperReports Web
 Studio, JasperReports IO and the AWS/Azure editions.
 
-Published to GitHub Pages on every push to `main`:
+Published to GitHub Pages on every push to `main`, `10.0` or `9.0`:
 **https://actiancorp.github.io/jaspersoft-docs/**
 
-Documents Jaspersoft **10.1.0**. Only the current release is published.
+| Version | Branch | URL |
+| --- | --- | --- |
+| **10.1.0** (latest) | `main` | https://actiancorp.github.io/jaspersoft-docs/ |
+| 10.0.0 | `10.0` | https://actiancorp.github.io/jaspersoft-docs/10.0/ |
+| 9.0.0 | `9.0` | https://actiancorp.github.io/jaspersoft-docs/9.0/ |
+
+Each version lives on its own branch. GitHub Pages serves one deployment per
+repository, so the workflow builds all three branches and publishes them
+together; the header version selector links between them. Edit a version on its
+branch — a push to any of them republishes the whole site. The workflow file
+must be identical on all three branches. The `10.0` and `9.0` branches use their
+own converters (`tools/convert.py`) and layout, not the pipeline below.
 
 ## Layout
 

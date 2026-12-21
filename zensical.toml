@@ -1868,10 +1868,21 @@ generator = false
 
 # Versions offered in the header dropdown (overrides/partials/header.html).
 # The entry whose `version` equals `product_version` is the current one and
-# needs no url; add one entry per published version, newest first.
+# needs no url; add one entry per published version, newest first. Every
+# version branch (main, 10.0, 9.0) carries this same list, with absolute urls,
+# because deploy.yml publishes the three as one Pages site.
 [[project.extra.doc_versions]]
 version = "10.1.0"
 alias = "latest"
+url = "https://actiancorp.github.io/jaspersoft-docs/"
+
+[[project.extra.doc_versions]]
+version = "10.0.0"
+url = "https://actiancorp.github.io/jaspersoft-docs/10.0/"
+
+[[project.extra.doc_versions]]
+version = "9.0.0"
+url = "https://actiancorp.github.io/jaspersoft-docs/9.0/"
 
 # GA4 property and the page-feedback widget, both taken from
 # ActianCorp/zeenea-platform-docs so the two portals report together.

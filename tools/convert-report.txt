@@ -1,0 +1,42 @@
+Pages: 1111, assets: 1555, no-main-content skipped: 0
+Unresolved links/images: 2
+
+Unknown constructs:
+  ('div', 'section'): 92
+  ('div', 'Conditional'): 48
+  ('div', 'legaltext section,'): 46
+  ('div', 'impinfo'): 23
+  ('div', 'legaltext'): 23
+  ('div', 'SkipSpellCheck'): 8
+  ('inline', 'span.filepath'): 2
+  ('div', 'stepsection'): 2
+  ('div', 'MCTocProxy_0'): 1
+
+Per guide (pages): 
+  JasperReports® Server Installation Guide: 81
+  JasperReports® Server Upgrade Guide: 23
+  JasperReports® Server Administrator Guide: 162
+  JasperReports® Server User Guide: 123
+  JasperReports® Server Security Guide: 34
+  JasperReports® Server Authentication Cookbook: 76
+  JasperReports® Server Domains Guide: 58
+  JasperReports® Server OLAP User Guide: 66
+  JasperReports® Server OLAP Ultimate Guide: 58
+  JasperReports® Server Ultimate Guide: 83
+  JasperReports® Server Visualize.js Guide: 14
+  JasperReports® Server REST API Reference: 33
+  JasperReports® Server Platform Support Guide: 13
+  JasperReports® Server Source Build Guide: 11
+  JasperReports® Server Telemetry Data Collection Program: 8
+  Jaspersoft® Studio User Guide: 159
+  Jaspersoft® Studio Source Build Guide: 3
+  JasperReports® IO Professional Edition User Guide: 24
+  JasperReports® IO At-Scale User Guide: 23
+  JasperReports® Web Studio User Guide: 16
+  Jaspersoft for AWS User Guide (9.0.1): 19
+  Jaspersoft for AWS User Guide (9.0.0): 20
+  Jaspersoft for AWS Release Notes (9.0.1): 4
+
+Unresolved (first 60):
+  JasperReports® Server User Guide v10.0.0\JasperReports® Server User Guide v10.0.0\Content\JasperReports-Server-User-Guide\repo-upload-reports\repo-custom-input-controls.htm -> ../../../../jrs-admin/Content/Resources/Images/custom-ic-custom-prompt-tooltip.png
+  JasperReports® Server User Guide v10.0.0\JasperReports® Server User Guide v10.0.0\Content\JasperReports-Server-User-Guide\repo-upload-reports\repo-custom-input-controls.htm -> ../../../../jrs-admin/Content/Resources/Images/custom-ic-conditional-tooltip.png

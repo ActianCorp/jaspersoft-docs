@@ -1,0 +1,4 @@
+/* Hide the empty header row used for source tables that had no header. */
+.md-typeset table:not([class]) thead:not(:has(th:not(:empty))) { display: none; }
+.md-typeset figure img { max-width: 100%; height: auto; }
+.md-typeset table:not([class]) { display: table; }

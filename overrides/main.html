@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+<!--
+  Theme overrides for the Jaspersoft documentation portal.
+
+  1. Announcement bar naming the documented product version, and pointing
+     older versions at the latest. The Flare sources carry several release
+     numbers; each branch documents exactly one.
+  2. Previous/next page links rendered at the end of the article instead of in
+     the site footer, so they sit inside the content column and are absent from
+     the landing pages (which set `hide: [footer]`). The theme's own
+     `navigation.footer` feature is therefore left switched off.
+-->
+
+{% block announce %}
+  {#- The entry marked alias "latest" in extra.doc_versions is the current
+      release; every other version gets a pointer to it. -#}
+  {% set ns = namespace(latest=none) %}
+  {% for v in config.extra.doc_versions %}
+    {% if v.alias == "latest" %}{% set ns.latest = v %}{% endif %}
+  {% endfor %}
+  <span class="jsd-announce">
+    {% if ns.latest and ns.latest.version != config.extra.product_version %}
+      Documentation for <strong>Jaspersoft {{ config.extra.product_version }}</strong>,
+      an earlier release. See the
+      <a href="{{ ns.latest.url }}">latest documentation ({{ ns.latest.version }})</a>,
+      or use the version selector in the header.
+    {% else %}
+      Documentation for <strong>Jaspersoft {{ config.extra.product_version }}</strong>,
+      the latest release. Use the version selector in the header for earlier versions.
+    {% endif %}
+  </span>
+{% endblock %}
+
+{% block content %}
+  {% include "partials/content.html" %}
+
+  {% set hidden = page.meta and page.meta.hide and "footer" in page.meta.hide %}
+  {% if not hidden and (page.previous_page or page.next_page) %}
+    <nav class="jsd-pagenav" aria-label="Page navigation">
+      {% if page.previous_page %}
+        <a href="{{ page.previous_page.url | url }}" class="jsd-pagenav__link jsd-pagenav__link--prev">
+          <span class="jsd-pagenav__direction">Previous</span>
+          <span class="jsd-pagenav__title">{{ page.previous_page.title }}</span>
+        </a>
+      {% else %}
+        <span class="jsd-pagenav__spacer"></span>
+      {% endif %}
+      {% if page.next_page %}
+        <a href="{{ page.next_page.url | url }}" class="jsd-pagenav__link jsd-pagenav__link--next">
+          <span class="jsd-pagenav__direction">Next</span>
+          <span class="jsd-pagenav__title">{{ page.next_page.title }}</span>
+        </a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

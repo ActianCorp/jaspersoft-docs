@@ -56,3 +56,12 @@ and will not run in this repository.
   10.0.0"); the version *variable* is pinned to 10.1.0 everywhere.
 * Three cross-references point at topics that do not exist in the Flare
   sources and are rendered as plain text rather than broken links.
+
+## Look and feel
+
+This branch deliberately matches the `main` (10.1.0) branch: same theme
+overrides (`overrides/`), Actian logo and favicon, analytics and page-feedback
+widget, stylesheet and landing-page layout, so every published version looks and
+behaves alike. Only the navigation and the markdown extensions are specific to
+these pages. `tools/zensical.base.toml` carries that shared configuration;
+`tools/convert.py` fills in the navigation and landing page.

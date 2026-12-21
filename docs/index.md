@@ -94,7 +94,7 @@ Complete product documentation for **Jaspersoft 10.0.0**.
   </div>
 </div>
 
-## Jaspersoft for AWS (9.x)
+## Jaspersoft for AWS
 
 <div class="grid">
   <div class="card">

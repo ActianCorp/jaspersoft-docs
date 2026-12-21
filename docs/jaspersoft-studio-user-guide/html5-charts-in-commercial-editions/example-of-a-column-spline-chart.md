@@ -1,0 +1,137 @@
+# Example of a Column-Spline Chart
+
+This example shows how to create a column-spline chart that plots average freight and total orders per country. It then shows how to switch to advanced configuration, edit your chart, and add a series.
+
+A similar dialog is used for the following types of charts:
+
+- Dual- and multi-axis charts that use different scales for each y-axis. (This enables you to compare data items easily with very different scales.)
+- Combination charts that display multiple data series in a single chart that combines the features of two different charts.
+
+| ![](../images/note-icon-ns-e85f88.png) | The following chart types use this dialog: ColumnLine, ColumnSpline, StackedColumnLine, StackedColumnSpline, MultiAxisLine, MultiAxisSpline, MultiAxisColumn. |
+|---|---|
+
+## Creating the Chart Using Simple Configuration
+
+**To create the report for the chart**
+
+1. Create a new, blank report using the Sample DB data adapter and the following query:
+
+    `select * from orders where shipcountry = 'GERMANY'`
+
+    Click **Next**.
+2. Click ![](../images/jss-icon-select-all-fields-541b0a.png) to select all the fields. Click **Finish**.
+3. Delete all bands except for **Title** and **Summary**.
+4. Enlarge the Summary band to 500 pixels by changing the **Height** entry in the **Band Properties** view.
+
+**To create the chart using a simple configuration**
+
+1. Click ![](../images/jss-icon-html5-chart-9ea6d9.png)**HTML5 Charts** in the **Components Pro** section of the **Palette**. The cursor changes ![](../images/jss-icon-loaded-palette-element-3a3e03.png) to show that an element is selected. Click and drag in the Summary band to size and place the chart.
+2. In the HTML5 Chart Edit dialog, select **ColumnSpline**. If you are prompted to confirm, click **Yes**.
+3. Click the Data Configuration tab.
+
+    The HTML5 Chart Edit dialog is displayed.
+
+| ![](../images/simple-configuration-for-column-spline-chart-77b926.png) |
+|---|
+| *Figure 260: Simple Configuration for Column-Spline Chart* |
+
+4. Enter the following to create your category:
+    - **Category Expression**: `$F{SHIPCOUNTRY}`
+    - **Ordering**: `Ascending`
+5. Select Series 1 and configure the first measure for total freight. This measure is used for columns. You can change this using advanced configuration:
+    - **Value Expression**: `$F{FREIGHT}`
+    - **Aggregation Function**: `Average`
+    - **Tooltip Expression**: `"Average Freight"`
+6. Select Series 2 from the dropdown and configure the second measure for total orders. This measure is used for spline:
+    - **Value Expression**: `$F{ORDERID}`
+    - **Aggregation Function**: `DistinctCount`
+    - **Tooltip Expression**: `"Total Orders"`
+7. Click **OK** to return to design view.
+8. Save and preview your report. It should look like the following figure.
+
+| ![](../images/html5-charts-columnspline-simple-result-1febf5.png) |
+|---|
+| *Figure 261: Column Spline Chart* |
+
+## Using Advanced Configuration
+
+You can use advanced configuration to modify your measures and to add a series level.
+
+**To use advanced configuration to edit measures**
+
+A simple configuration lets you add a measure, but does not let you choose set whether the measure is used for columns or spline. To change this setting, use advanced configuration to set the series property type (`column`, `line`, or `spline`).
+
+1. From the design view, double-click the chart to open the HTML5 Chart Edit dialog.
+2. Click **Switch to advanced configuration**.
+
+| ![](../images/html5-charts-columnspline-advanced-coonfig-3c642e.png) |
+|---|
+| *Figure 262: Advanced Configuration for a Chart* |
+
+3. Select Measure1 and click **Modify**.
+
+    The Measure dialog is displayed. The dialog contains the settings generated when you created the measure in a simple configuration, although some of the settings have different names. If you want, you can use this dialog to change the name to Average Freight.
+
+| ![](../images/jss-html5-charts-columnspline-avgfreight-256a37.png) |
+|---|
+| *Figure 263: Editing a Measure* |
+
+4. Click the Advanced Properties tab.
+
+| ![](../images/html5-charts-columnspline-measure-c3c629.png) |
+|---|
+| *Figure 264: Advanced Properties for a Measure in a Column-Spline Chart* |
+
+5. Click **Add** to specify the series type:
+    - **Contributor**: `SeriesProperty`
+    - **Property Name**: `type`
+    - **Use Constant Value**: `spline`
+
+        Click **OK**, then click **OK** again.
+
+| ![](../images/jss-html5-charts-columnspline-editproperty-141081.png) |
+|---|
+| *Figure 265: Adding a Series Property* |
+
+| ![](../images/note-icon-ns-e85f88.png) | The supported constant values for series property type are <code>column</code>, <code>line</code>, and <code>spline</code>. |
+|---|---|
+
+6. Select Measure2 and click **Modify**.
+
+    The Measure dialog is displayed. If you want, you can change the name to Total Orders.
+7. Click the Advanced Properties tab.
+8. Click **Add** to specify the series type:
+    - **Contributor**: `SeriesProperty`
+    - **Property Name**: `type`
+    - **Use Constant Value**: `column`
+
+        Click **OK**, then click **OK** again.
+9. Click OK three times to return to the design view, then save and preview the chart. The display has changed to reflect your settings.
+
+| ![](../images/html5-charts-columnspline-seriestype-result-b2426b.png) |
+|---|
+| *Figure 266: Chart After Changing the Measure Types* |
+
+**To add a series level**
+
+1. From the design view, double-click the chart to open the HTML5 Chart Edit dialog.
+2. Make sure you are in the advanced configuration view of the Data Configuration tab.
+3. Set the series type for any existing measures, as described above.
+4. Click **Add** in the Series Levels section to open the Series Level dialog.
+
+| ![](../images/html5-charts-columnspline-seirieslevel-4da722.png) |
+|---|
+| *Figure 267: Adding a Series Level to a Column-Spline Chart* |
+
+5. Create a series with the following:
+    - **Name**: `Year`
+    - **Expression**: `new java.text.SimpleDateFormat ("yyyy").format($F{ORDERDATE})`
+    - **Value Class Name**: `java.lang.Comparable`
+    - **Order**: `Ascending`
+
+        Click **OK** twice to return to design view.
+6. Save and preview the report.
+
+| ![](../images/jss-html5-charts-columnspline-series-result-dee6ff.png) |
+|---|
+| *Figure 268: Adding a Series Level to a Column-Spline Chart* |

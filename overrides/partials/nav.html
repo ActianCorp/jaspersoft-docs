@@ -21,9 +21,16 @@
     <ul class="md-nav__list">
       {% for item in nav.items %}
         {% if item.children %}
-          {% set landing = item.children | first %}
+          {#- Link to the first page: a child that is a section without an index
+              page has no url of its own, so descend until one does. -#}
+          {% set ns = namespace(landing=item.children | first) %}
+          {% for _ in range(8) %}
+            {% if not ns.landing.url and ns.landing.children %}
+              {% set ns.landing = ns.landing.children | first %}
+            {% endif %}
+          {% endfor %}
           <li class="md-nav__item">
-            <a href="{{ landing.url | url }}" class="md-nav__link">
+            <a href="{{ ns.landing.url | url }}" class="md-nav__link">
               <span class="md-ellipsis">{{ item.title }}</span>
             </a>
           </li>

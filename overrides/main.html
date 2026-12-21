@@ -3,8 +3,9 @@
 <!--
   Theme overrides for the Jaspersoft documentation portal.
 
-  1. Announcement bar naming the documented product version. The Flare sources
-     carry several release numbers and only the latest is published here.
+  1. Announcement bar naming the documented product version, and pointing
+     older versions at the latest. The Flare sources carry several release
+     numbers; each branch documents exactly one.
   2. Previous/next page links rendered at the end of the article instead of in
      the site footer, so they sit inside the content column and are absent from
      the landing pages (which set `hide: [footer]`). The theme's own
@@ -12,10 +13,22 @@
 -->
 
 {% block announce %}
+  {#- The entry marked alias "latest" in extra.doc_versions is the current
+      release; every other version gets a pointer to it. -#}
+  {% set ns = namespace(latest=none) %}
+  {% for v in config.extra.doc_versions %}
+    {% if v.alias == "latest" %}{% set ns.latest = v %}{% endif %}
+  {% endfor %}
   <span class="jsd-announce">
-    Documentation for <strong>Jaspersoft {{ config.extra.product_version }}</strong>,
-    the latest release. For earlier versions, see the
-    <a href="https://community.jaspersoft.com/documentation/">Jaspersoft documentation archive</a>.
+    {% if ns.latest and ns.latest.version != config.extra.product_version %}
+      Documentation for <strong>Jaspersoft {{ config.extra.product_version }}</strong>,
+      an earlier release. See the
+      <a href="{{ ns.latest.url }}">latest documentation ({{ ns.latest.version }})</a>,
+      or use the version selector in the header.
+    {% else %}
+      Documentation for <strong>Jaspersoft {{ config.extra.product_version }}</strong>,
+      the latest release. Use the version selector in the header for earlier versions.
+    {% endif %}
   </span>
 {% endblock %}
 

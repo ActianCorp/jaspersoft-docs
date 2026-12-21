@@ -2,22 +2,22 @@
 # GitHub Pages site:
 #
 #   https://actiancorp.github.io/jaspersoft-docs/        10.1.0  (branch main, latest)
-#   https://actiancorp.github.io/jaspersoft-docs/10.0/   10.0.0  (branch 10.0)
-#   https://actiancorp.github.io/jaspersoft-docs/9.0/    9.0.0   (branch 9.0)
+#   https://actiancorp.github.io/jaspersoft-docs/10.0/   10.0.0  (branch release/10.0)
+#   https://actiancorp.github.io/jaspersoft-docs/9.0/    9.0.0   (branch release/9.0)
 #
 # Pages serves a single deployment per repository, so each run rebuilds all
 # three branches and uploads the combined result as the Pages artifact. A push
 # to any version branch therefore republishes the whole site. Nothing generated
 # is ever committed.
 #
-# THIS FILE MUST BE IDENTICAL ON main, 10.0 AND 9.0: a push only triggers the
+# THIS FILE MUST BE IDENTICAL ON main, release/10.0 AND release/9.0: a push only triggers the
 # copy of the workflow that exists on the pushed branch. When you change it,
 # change it on all three.
 name: Deploy docs
 
 on:
   push:
-    branches: [main, "10.0", "9.0"]
+    branches: [main, "release/10.0", "release/9.0"]
   workflow_dispatch:
 
 permissions:
@@ -39,8 +39,8 @@ jobs:
       matrix:
         include:
           - { ref: main, name: latest }
-          - { ref: "10.0", name: "10.0" }
-          - { ref: "9.0", name: "9.0" }
+          - { ref: "release/10.0", name: "10.0" }
+          - { ref: "release/9.0", name: "9.0" }
     steps:
       - name: Check out ${{ matrix.ref }}
         uses: actions/checkout@v4

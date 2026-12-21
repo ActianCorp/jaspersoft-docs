@@ -3,6 +3,7 @@
 Usage: python -I convert.py <source_root> <scratch_extract_root> <site_root>
 Reads sources only; writes <site_root>/docs/** and <site_root>/zensical.toml.
 """
+from html import escape as html_escape
 import json, os, re, shutil, sys, urllib.parse, hashlib
 from bs4 import BeautifulSoup, NavigableString, Tag
 
@@ -675,14 +676,22 @@ def main():
         print(f"{slug}: {n_ok} topics", flush=True)
 
     # ---------------- landing page mirroring the Jaspersoft documentation index
-    L = ['---', 'title: Documentation', 'hide:', '  - navigation', '  - toc', '---', '', '# Documentation', '',
-         '<p class="version-selector">Version: <strong>9.0.0</strong></p>', '']
+    # same card layout as the main (10.1.0) branch
+    L = ['---', 'title: Product Documentation', 'hide:', '  - footer',
+         'description: Jaspersoft 9.0.0 product documentation.', '---', '',
+         '# Jaspersoft Documentation', '', 'Complete product documentation for **Jaspersoft 9.0.0**.', '',
+         '!!! tip "Two ways in"', '',
+         '    Press <kbd>/</kbd> to search everything at once, or pick a guide below.',
+         '    Use the version selector in the header to switch to another release.', '']
+    ICON = ('<span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9V3.5L18.5 9M6 2c-1.11 0-2 .89-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/></svg></span>')
     for cat in CATEGORY_ORDER:
         gs = [g for g in guide_meta if g[2] == cat]
         if not gs: continue
-        L += [f"## {cat}", "", '<div class="grid cards" markdown>', ""]
+        L += [f"## {cat}", "", '<div class="grid">']
         for slug, gtitle, _, n in gs:
-            L += [f"- **[{gtitle}]({slug}/index.md)**", "", f"    {n} topics", ""]
+            L += ['  <div class="card">',
+                  f'    <p>{ICON} <strong><a href="{slug}/">{html_escape(gtitle, quote=False)}</a></strong></p>',
+                  f"    <p>{n} topics</p>", "  </div>"]
         L += ["</div>", ""]
     open(os.path.join(DOCS, "index.md"), "w", encoding="utf8", newline="\n").write("\n".join(L))
 

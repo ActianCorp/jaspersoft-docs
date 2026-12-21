@@ -1,13 +1,23 @@
-# Build the documentation with Zensical and publish it to GitHub Pages.
+# Build every documentation version with Zensical and publish them as ONE
+# GitHub Pages site:
 #
-# Runs on every push to main (and on demand). The rendered site is uploaded as
-# a Pages artifact rather than committed to a branch, so nothing generated is
-# ever tracked in git.
+#   https://actiancorp.github.io/jaspersoft-docs/        10.1.0  (branch main, latest)
+#   https://actiancorp.github.io/jaspersoft-docs/10.0/   10.0.0  (branch 10.0)
+#   https://actiancorp.github.io/jaspersoft-docs/9.0/    9.0.0   (branch 9.0)
+#
+# Pages serves a single deployment per repository, so each run rebuilds all
+# three branches and uploads the combined result as the Pages artifact. A push
+# to any version branch therefore republishes the whole site. Nothing generated
+# is ever committed.
+#
+# THIS FILE MUST BE IDENTICAL ON main, 10.0 AND 9.0: a push only triggers the
+# copy of the workflow that exists on the pushed branch. When you change it,
+# change it on all three.
 name: Deploy docs
 
 on:
   push:
-    branches: [main]
+    branches: [main, "10.0", "9.0"]
   workflow_dispatch:
 
 permissions:
@@ -24,23 +34,37 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { ref: main, name: latest }
+          - { ref: "10.0", name: "10.0" }
+          - { ref: "9.0", name: "9.0" }
     steps:
-      - name: Check out
+      - name: Check out ${{ matrix.ref }}
         uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: requirements.txt
 
+      # Each branch pins its own Zensical version.
       - name: Install Zensical
         run: pip install -r requirements.txt
 
       - name: Build site
         run: zensical build
 
+      # The link/list checks belong to the 10.1.0 conversion pipeline and only
+      # exist on main.
       - name: Fail on broken internal links
+        if: hashFiles('tools/flare2md/check_site.py') != ''
         run: python3 tools/flare2md/check_site.py
 
       # Nested lists are the fidelity check that has broken twice: a sub-list
@@ -48,15 +72,16 @@ jobs:
       # items. Cheap to assert, and it fails the deploy rather than shipping a
       # flattened procedure.
       - name: Fail on flattened nested lists
+        if: hashFiles('tools/flare2md/check_lists.py') != ''
         run: python3 tools/flare2md/check_lists.py
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload built site
+        uses: actions/upload-artifact@v4
         with:
+          name: site-${{ matrix.name }}
           path: site
+          if-no-files-found: error
+          retention-days: 1
 
   deploy:
     needs: build
@@ -65,6 +90,32 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Download built sites
+        uses: actions/download-artifact@v4
+        with:
+          path: built
+
+      # latest -> site root; every other version -> /<version>/. The root site
+      # has no top-level 10.0 or 9.0 directory, so nothing collides.
+      - name: Assemble combined site
+        run: |
+          mkdir -p combined
+          cp -a built/site-latest/. combined/
+          for v in 10.0 9.0; do
+            mkdir -p "combined/$v"
+            cp -a "built/site-$v/." "combined/$v/"
+          done
+          touch combined/.nojekyll
+          find combined -maxdepth 2 -name index.html
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: combined
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

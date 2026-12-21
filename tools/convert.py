@@ -15,10 +15,14 @@ import re
 import shutil
 import sys
 import collections
-from html import escape as html_escape
 from urllib.parse import unquote
 
 from bs4 import BeautifulSoup, NavigableString, Tag
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("landing", os.path.join(os.path.dirname(os.path.abspath(__file__)), "landing.py"))
+landing = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(landing)
+
 
 SRC = os.path.abspath(sys.argv[1])
 SITE = os.path.abspath(sys.argv[2])
@@ -750,25 +754,12 @@ def toml_nav(items, depth=0):
 
 
 def write_site(navs):
-    # landing page: same card layout as the main (10.1.0) branch
-    L = ["---", "title: Product Documentation", "hide:", "  - footer",
-         "description: Jaspersoft 10.0.0 product documentation.", "---", "",
-         "# Jaspersoft Documentation", "",
-         "Complete product documentation for **Jaspersoft 10.0.0**.", "",
-         '!!! tip "Two ways in"', "",
-         "    Press <kbd>/</kbd> to search everything at once, or pick a guide below.",
-         "    Use the version selector in the header to switch to another release.", ""]
-    ICON = ('<span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9V3.5L18.5 9M6 2c-1.11 0-2 .89-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/></svg></span>')
+    # landing page: same card layout as the main (10.1.0) branch (tools/landing.py)
+    sections = []
     for cat in [c for c, _ in CATALOG]:
         gs = [g for g in GUIDES if g.category == cat]
-        L += ["## " + cat, "", '<div class="grid">']
-        for g in gs:
-            fp = re.sub(r"\.md$", "/", first_page(navs[g.slug]))
-            n = sum(1 for p in g.pages.values())
-            L += ['  <div class="card">',
-                  '    <p>%s <strong><a href="%s">%s</a></strong></p>' % (ICON, fp, html_escape(g.title, quote=False)),
-                  "    <p>%d topics</p>" % n, "  </div>"]
-        L += ["</div>", ""]
+        sections.append((cat, [(g.title, re.sub(r"\.md$", "/", first_page(navs[g.slug]))) for g in gs]))
+    L = [landing.build_index("10.0.0", sections)]
     with open(os.path.join(DOCS, "index.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L))
     # nav

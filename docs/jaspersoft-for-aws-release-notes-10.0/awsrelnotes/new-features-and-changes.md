@@ -19,7 +19,8 @@ AMI changes for JRS for AWS 10.0.0 include:
     
 - Upgraded Tomcat from 9.x to Tomcat 10.x, Java 17, and PostgreSQL 15.
     
-- Added `-Djs.license.directory=/usr/share/tomcat/webapps/jasperserver-pro/WEB-INF` JVM option to explicitly set the license directory. The license file is renamed from `jasperserver.license` to `jaspersoft.jrs.license`.
+- Added `-Djs.license.directory=/usr/share/tomcat/webapps/jasperserver-pro/WEB-INF` JVM option to explicitly set the license directory. 
+- The license file is renamed from `jasperserver.license` to `jaspersoft.jrs.license`.
 
 ### Marketplace Template Changes
 Marketplace CFT changes for JRS for AWS 10.0.0 include:

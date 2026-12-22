@@ -14,14 +14,18 @@ This section describes new features and changes introduced in the following Jasp
 
 ### AMI Changes
 AMI changes for JRS for AWS 10.0.0 include:
-    - Latest Amazon Linux 2023 base AMI.
-    - Upgraded Tomcat from 9.x to Tomcat 10.x, Java 17, and PostgreSQL 15.
-    - Added `-Djs.license.directory=/usr/share/tomcat/webapps/jasperserver-pro/WEB-INF` JVM option to explicitly set the license directory. The license file is renamed from `jasperserver.license` to `jaspersoft.jrs.license`.
+
+- Latest Amazon Linux 2023 base AMI.
+    
+- Upgraded Tomcat from 9.x to Tomcat 10.x, Java 17, and PostgreSQL 15.
+    
+- Added `-Djs.license.directory=/usr/share/tomcat/webapps/jasperserver-pro/WEB-INF` JVM option to explicitly set the license directory. The license file is renamed from `jasperserver.license` to `jaspersoft.jrs.license`.
 
 ### Marketplace Template Changes
 Marketplace CFT changes for JRS for AWS 10.0.0 include:
-    - Added Infinispan-based distributed caching for cluster deployments, replacing the previous ActiveMQ-based cluster messaging step used for inter-node coordination. A new security group is provisioned automatically for Infinispan/JGroups traffic (ports 7800, 7801, 7810, 7811, 7820, 7821, 7830, 7900, 7920, 7931).
-    - Fixed dashboard export (Screenshot and Detail) failing on Chrome 158 and later, by setting deploy.base.local.url to localhost and disabling the Chrome features (HttpsUpgrades, HttpsFirstBalancedModeAutoEnable) that were blocking the server's internal rendering requests.
+
+- Added Infinispan-based distributed caching for cluster deployments, replacing the previous ActiveMQ-based cluster messaging step used for inter-node coordination. A new security group is provisioned automatically for Infinispan/JGroups traffic (ports 7800, 7801, 7810, 7811, 7820, 7821, 7830, 7900, 7920, 7931).
+- Fixed dashboard export (Screenshot and Detail) failing on Chrome 158 and later, by setting deploy.base.local.url to localhost and disabling the Chrome features (HttpsUpgrades, HttpsFirstBalancedModeAutoEnable) that were blocking the server's internal rendering requests.
 
 ## Version 9.0.1
 

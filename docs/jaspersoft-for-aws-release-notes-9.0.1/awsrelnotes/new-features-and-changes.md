@@ -6,13 +6,30 @@ title: "New Features and Changes"
 
 This section describes new features and changes introduced in the following JasperReports® Server for AWS Marketplace (JRS for AWS) releases. This includes the specific changes made to the Amazon Machine Images (AMIs) and CloudFormation Templates (CFTs) for JRS for AWS.
 
+## Version 10.0.0
+
+!!! note "Note"
+
+    Version 10.0.0 is available for Jaspersoft for AWS BYOL and Hourly.
+
+### AMI Changes
+AMI changes for JRS for AWS 10.0.0 include:
+    - Latest Amazon Linux 2023 base AMI.
+    - Upgraded Tomcat from 9.x to Tomcat 10.x, Java 17, and PostgreSQL 15.
+    - Added `-Djs.license.directory=/usr/share/tomcat/webapps/jasperserver-pro/WEB-INF` JVM option to explicitly set the license directory. The license file is renamed from `jasperserver.license` to `jaspersoft.jrs.license`.
+
+### Marketplace Template Changes
+Marketplace CFT changes for JRS for AWS 10.0.0 include:
+    - Added Infinispan-based distributed caching for cluster deployments, replacing the previous ActiveMQ-based cluster messaging step used for inter-node coordination. A new security group is provisioned automatically for Infinispan/JGroups traffic (ports 7800, 7801, 7810, 7811, 7820, 7821, 7830, 7900, 7920, 7931).
+    - Fixed dashboard export (Screenshot and Detail) failing on Chrome 158 and later, by setting deploy.base.local.url to localhost and disabling the Chrome features (HttpsUpgrades, HttpsFirstBalancedModeAutoEnable) that were blocking the server's internal rendering requests.
+
 ## Version 9.0.1
 
 !!! note "Note"
 
     Version 9.0.1 is currently available only for Jaspersoft for AWS BYOL. It shall be available for Hourly and MT Hourly soon.
 
-## AMI Changes
+### AMI Changes
 
 AMI changes for JRS for AWS 9.0.1 include:
 
@@ -20,7 +37,7 @@ AMI changes for JRS for AWS 9.0.1 include:
 - Updated PostgreSQL version from v14 to v15.
 - Chromium is not installed with deployment. Instead, the user may choose to install Chrome manually.
 
-## Marketplace Template Changes
+### Marketplace Template Changes
 
 Marketplace CFT changes for JRS for AWS 9.0.1 include:
 
@@ -29,13 +46,13 @@ Marketplace CFT changes for JRS for AWS 9.0.1 include:
 
 ## Version 9.0.0
 
-## AMI Changes
+### AMI Changes
 
 AMI changes for JRS for AWS 9.0.0 include:
 
 - Latest Amazon Linux 2 base AMI
 
-## Marketplace Template Changes
+### Marketplace Template Changes
 
 Marketplace CFT changes for JRS for AWS 9.0.0 include:
 
@@ -43,7 +60,7 @@ Marketplace CFT changes for JRS for AWS 9.0.0 include:
 - Set m5.xlarge as the default instance type, added support of m5.xlarge, m5.2xlarge, r5a.xlarge, r5a.2xlarge instance types
 - Dropped support of GovCloud
 
-## Quick Start Template Changes
+### Quick Start Template Changes
 
 Quick Start Cluster CFT changes for JRS for AWS 9.0.0 include:
 
@@ -51,7 +68,7 @@ Quick Start Cluster CFT changes for JRS for AWS 9.0.0 include:
 
 ## Version 8.0.1
 
-## AMI Changes
+### AMI Changes
 
 AMI changes for JRS for AWS 8.0.1 include:
 
@@ -68,7 +85,7 @@ AMI changes for JRS for AWS 8.0.1 include:
 - Modified service file for Tomcat to take values from an additional environment file if found. This feature is implemented for cluster templates to set the memory parameters for JasperReports® Server ( *-XX:MinRAMPercentage* and *-XX:MaxRAMPercentage*).
 - For Cluster templates, an additional repository database check is added. If a db with the same name as the desired repository database is already present in RDS, then it skips the DB creation and installation, including sample DBs.
 
-## Marketplace Template Changes
+### Marketplace Template Changes
 
 Marketplace CFT changes for JRS for AWS 8.0.1 include:
 
@@ -78,7 +95,7 @@ Marketplace CFT changes for JRS for AWS 8.0.1 include:
 - Replaced LaunchConfig with LaunchTemplate (AWS recommendation is to use LaunchTemplate)
 - Restricted permission to only resources created as part of template deployment in comparison to previous open permissions to all. This breaks the auto discovery feature of data sources for RDS and Redshift. If needed, the user can add those permissions in the role created to the resources. For more information, see the JasperReports® Server User Guide.
 
-## Quick Start Template Changes
+### Quick Start Template Changes
 
 Quick Start Cluster CFT changes for JRS for AWS 8.0.1 include:
 
@@ -88,7 +105,7 @@ Quick Start Cluster CFT changes for JRS for AWS 8.0.1 include:
 
 ## Version 7.9.x
 
-## AMI Changes
+### AMI Changes
 
 AMI changes for JasperReports® Server 7.9.x include:
 
@@ -97,7 +114,7 @@ AMI changes for JasperReports® Server 7.9.x include:
 
 ## Version 7.8.1
 
-## AMI Changes
+### AMI Changes
 
 AMI changes for JasperReports® Server 7.8.1 include:
 
@@ -113,7 +130,7 @@ AMI changes for JasperReports® Server 7.8.1 include:
 
 ## Version 7.5.2
 
-## AMI Changes
+### AMI Changes
 
 AMI changes for JasperReports® Server 7.5.2 include:
 

@@ -61,7 +61,6 @@ CATALOG = [
     ]),
     ("Jaspersoft for AWS", [
         ("Jaspersoft-for-AWS-User-Guide-9.0.1-HTML5", "Jaspersoft for AWS User Guide (9.0.1)"),
-        ("js-jrs_9.0.0_aws-user-guide", "Jaspersoft for AWS User Guide (9.0.0)"),
         ("relnotes-AWS-HTML-9.0.1", "Jaspersoft for AWS Release Notes (9.0.1)"),
     ]),
 ]

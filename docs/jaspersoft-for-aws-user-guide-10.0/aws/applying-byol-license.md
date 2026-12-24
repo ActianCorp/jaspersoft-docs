@@ -43,12 +43,12 @@ Make sure you have all the prerequisites for applying for your license:
 
 ## To apply your license file on instances created using an AMI option
 
-To update the license for single BYOL instances, the jasperserver.license key needs to be put on the JasperReports Server instance.
+To update the license for single BYOL instances, the `jaspersoft.jrs.license` key needs to be put on the JasperReports Server instance.
 
 1. SFTP into the instance (like SSHing in below)
-2. copy the jasperserver.license file into the ec2-user home directory
+2. Copy the `jaspersoft.jrs.license` file into the ec2-user home directory
 3. SSH into the instance
-4. Copy the jasperserver.license to the folder /usr/share/tomcat/webapps/jasperserver-pro/WEB-INF
+4. Copy the `jaspersoft.jrs.license` to the folder /usr/share/tomcat/webapps/jasperserver-pro/WEB-INF
 5. sudo systemctl restart tomcat
 
 To verify that your license is uploaded, open JasperReports Server in a web browser and click **About JasperReports Server** in the lower left corner.

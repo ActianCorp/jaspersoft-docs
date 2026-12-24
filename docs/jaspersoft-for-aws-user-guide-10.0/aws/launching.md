@@ -19,8 +19,8 @@ The JasperReports Server instance is hosted in your Virtual Private Cloud (VPC).
 1. Select the Jaspersoft product that you want in the AWS Marketplace and [follow the subscription process](acceptingtou.md#AcceptingTermsofUse) to get to the **Configure the Software** page.
 2. Under the **Fulfillment Option**, select CloudFormation Template from the first dropdown list.
 3. From the second dropdown list, select the option specific to the Jaspersoft product:
-- **Jaspersoft Instance in a VPC** for Jaspersoft Reporting and Analytics for AWS (Hourly)
-    - **Jaspersoft Multi-tenancy Instance in a VPC** for Jaspersoft for AWS with Multi-Tenancy (Hourly)
+    - **Jaspersoft Instance in a VPC** for Jaspersoft Reporting and Analytics for AWS (Hourly)
+   <!--  - **Jaspersoft Multi-tenancy Instance in a VPC** for Jaspersoft for AWS with Multi-Tenancy (Hourly)-->
     - **BYOL Jaspersoft Stack VPC deployment** for Jaspersoft Reporting and Analytics for AWS (BYOL)
 4. Select the software version and region, then click **Continue to Launch**.
 5. Under **Choose Action**, select **Launch CloudFormation** and then click **Launch**. The **Create stack** page in the AWS console opens. Under the Specify template, the Amazon S3 URL option is already selected and a URL for the template file is filled in. Do not change these options.
@@ -71,7 +71,7 @@ The CloudFormation template for the cluster creates the following AWS resources:
 2. Under the **Fulfillment Option**, select CloudFormation Template from the first dropdown list.
 3. From the second dropdown list, select the option specific to the Jaspersoft product:
     - **JasperReports Server (Hourly) cluster** for Jaspersoft Reporting and Analytics for AWS (Hourly)
-    - **JasperReports Server MT Hourly cluster** for Jaspersoft for AWS with Multi-Tenancy (Hourly)
+    <!-- - **JasperReports Server MT Hourly cluster** for Jaspersoft for AWS with Multi-Tenancy (Hourly)-->
     - **Jaspersoft BYOL Cluster** for Jaspersoft Reporting and Analytics for AWS (BYOL)
 4. Select the software version and region, then click **Continue to Launch**.
 5. Under **Choose Action**, select **Launch CloudFormation** and then click **Launch**. The **Create stack** page in the AWS console opens. Under the Specify template, the Amazon S3 URL option is already selected and a URL for the template file is filled in. Do not change these options.

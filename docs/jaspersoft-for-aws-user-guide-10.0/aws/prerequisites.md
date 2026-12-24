@@ -22,7 +22,7 @@ To create an AWS account, go to [the Amazon Web Services sign up page](http://aw
 
 !!! note "Note"
 
-    The procedures in this section work for both Jaspersoft Reporting and Analytics for AWS (Hourly and BYOL) for AWS and Jaspersoft for AWS with MultiTenancy.
+    The procedures in this section work for both Jaspersoft Reporting and Analytics for AWS (Hourly and BYOL) for AWS<!-- and Jaspersoft for AWS with MultiTenancy-->.
 
 ## <a id="installation_726256148_1028878"></a>Required Permissions
 

@@ -22,6 +22,7 @@ The JasperReports Server instance is hosted in your Virtual Private Cloud (VPC).
     - **Jaspersoft Instance in a VPC** for Jaspersoft Reporting and Analytics for AWS (Hourly)
    <!--  - **Jaspersoft Multi-tenancy Instance in a VPC** for Jaspersoft for AWS with Multi-Tenancy (Hourly)-->
     - **BYOL Jaspersoft Stack VPC deployment** for Jaspersoft Reporting and Analytics for AWS (BYOL)
+    
 4. Select the software version and region, then click **Continue to Launch**.
 5. Under **Choose Action**, select **Launch CloudFormation** and then click **Launch**. The **Create stack** page in the AWS console opens. Under the Specify template, the Amazon S3 URL option is already selected and a URL for the template file is filled in. Do not change these options.
 6. Click **Next**. The **Specify stack details** page appears.
@@ -73,6 +74,7 @@ The CloudFormation template for the cluster creates the following AWS resources:
     - **JasperReports Server (Hourly) cluster** for Jaspersoft Reporting and Analytics for AWS (Hourly)
     <!-- - **JasperReports Server MT Hourly cluster** for Jaspersoft for AWS with Multi-Tenancy (Hourly)-->
     - **Jaspersoft BYOL Cluster** for Jaspersoft Reporting and Analytics for AWS (BYOL)
+    
 4. Select the software version and region, then click **Continue to Launch**.
 5. Under **Choose Action**, select **Launch CloudFormation** and then click **Launch**. The **Create stack** page in the AWS console opens. Under the Specify template, the Amazon S3 URL option is already selected and a URL for the template file is filled in. Do not change these options.
 6. Click **Next**. The **Specify stack details** page appears.
